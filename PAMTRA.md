@@ -52,6 +52,7 @@ spack load /fnfhvr6 # fftw 3.10.10
 spack load /jn6xcuy # netcdf-fortran 4.6.1 gcc 11.2
 pip install .
 ```
+Other compilers and library versions also work. I just copied here a functioning recipe, you have fun with the ingredients.
 
 Levante also provides jupyterhub. If you want to use your pamtraenv on jupyterhub do:
 ```bash
