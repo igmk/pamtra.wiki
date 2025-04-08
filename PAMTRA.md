@@ -4,7 +4,9 @@ Welcome to the pamtra wiki! This is wiki has 2 purposes:
 
 # INSTALLATION
 ## Using pip
-If you run python>=3.12 this is your only chance, but the approach has been tested already on lower python versions. Alternatively you can still run the Makefile-based installation. This approach has the advantage of not messing with your PYTHONPATH and your .bashrc
+If you run python>=3.12 this is your only chance, but the approach has been tested already on lower python versions. Alternatively you can still run the Makefile-based installation. This approach has the advantage of not messing with your PYTHONPATH and your .bashrc and it also provides an easy and clean way to uninstall pyPamtra
+
+First of all, if you have a previous installation of pyPamtra you might want to check your .bashrc file and edit its addition of the local lib/ folder to the PYTHONPATH. If you still want to keep that, it might be good to delete/rename the pyPamtra-related files under your local lib/ folder such that they do not cause conflicts.
 
 ### Linux-based (Ubuntu example)
 It is recommended, as always, to test installation on a dedicated python environment first:
