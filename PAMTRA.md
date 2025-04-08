@@ -31,6 +31,36 @@ pip install .
 ```
 ENJOY
 
+### Levante HPC at DKRZ
+This is basically a fitting of the instructions above to the environment provided by DKRZ on the supercomputer Levante. pyPamtra has been used on different HPC systems, but you might have to adapt the following commands to your HPC setup.
+
+```bash
+module load git
+spack load /fwvsvi # python3.9.9
+cd <WHERE YOU WANT YOUR PYTHON ENVIRONMENT>
+python -m venv pamtraenv
+source pamtraenv/bin/activate
+pip install numpy scipy matplotlib netcdf4 cython xarray meson
+
+cd <WHERE YOU WANT TO STORE YOUR PAMTRA CODE>
+git clone https://github.com/igmk/pamtra.git
+cd pamtra
+
+spack load /bcn7mbu # gcc 11.2 
+spack load /tpmfvwu # openblas 0.3.18 gcc 11.2
+spack load /fnfhvr6 # fftw 3.10.10
+spack load /jn6xcuy # netcdf-fortran 4.6.1 gcc 11.2
+pip install .
+```
+
+Levante also provides jupyterhub. If you want to use your pamtraenv on jupyterhub do:
+```bash
+pip install ipykernel
+python -m ipykernel install --user --name=pamtra-kernel --display-name="pamtra kernel"
+```
+from within your activate pamtraenv. This will enable loading a "pamtra kernel" to run your notebooks.
+
+
 ### MACs
 
 From this [HINT](https://github.com/igmk/pamtra/issues/52#issuecomment-2727506602)
